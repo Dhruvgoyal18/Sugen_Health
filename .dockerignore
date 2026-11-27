@@ -1,0 +1,5 @@
+# The image only needs requirements.txt and the coder package (code + shipped assets).
+**
+!requirements.txt
+!src/coder/**
+src/coder/**/__pycache__

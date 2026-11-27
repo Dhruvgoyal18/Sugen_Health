@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Raw WHO ICD API dump (42 MB). Regenerate with src/fetch_who.py; the flattened
+# src/coder/assets/codes.json.gz derived from it is committed.
+src/icd_details.jsonl
+
+# local evaluation runs and docker IO
+runs/
+in/*
+!in/.gitkeep
+out/*
+!out/.gitkeep
+
+# Translated WHO vocabulary and parent blocks (dev-time fetches, regenerate with
+# src/fetch_who.py --lang all and src/fetch_blocks.py; merged into codes.json.gz)
+src/icd_details_*.jsonl
+src/icd_blocks.jsonl
