@@ -18,3 +18,4 @@ out/*
 # src/fetch_who.py --lang all and src/fetch_blocks.py; merged into codes.json.gz)
 src/icd_details_*.jsonl
 src/icd_blocks.jsonl
+.claude/
