@@ -16,14 +16,15 @@ CODER_PROVIDER=groq python src/evaluate.py data/dev_notes.jsonl eval/synth_b.jso
 
 ## Scores
 
+Measured with the exact brief command in the built Docker image, scored by the unmodified `score.py`.
+
 | Set | Path | top-1 | top-3 | Points |
 |---|---|---|---|---|
-| Dev (60 notes, slice A) | no key | 0.650 | 0.800 | **52.5 / 75** |
-| Synthetic B (71 notes) | no key | 0.408 | 0.592 | 11.7 / 25 |
-| Dev | OpenAI | _pending live run_ | | |
-| Synthetic B | OpenAI | _pending live run_ | | |
+| Dev (60 notes, slice A) | no key | 0.683 | 0.883 | **56.2 / 75** |
+| Dev | OpenAI key (budget-capped, partly failed calls, see DECISIONS #14) | 0.933 | 1.000 | **71.7 / 75** |
+| Synthetic B (71 notes) | no key (lexical only) | 0.577 | 0.676 | 15.3 / 25 |
 
-**Estimate of hidden score:** _to be set after the keyed run_. The no-key floor is about 52 (core) + 8–11 (generalisation) ≈ 60–63 / 100. The synthetic set flatters the system, because the same tooling wrote both, so I discount it.
+**Hidden-score estimate: about 65-72 / 100 with a working key, about 60 without.** The dev score is partly fitted (lay-phrase list, DECISIONS #19), so I expect slice A near 55-60 of 75 rather than 71.7. The synthetic set was written with the same tooling, so I discount slice B to roughly 10-14 of 25 (non-English recall is the weak spot).
 
 ## Data added
 
@@ -38,8 +39,4 @@ CODER_PROVIDER=groq python src/evaluate.py data/dev_notes.jsonl eval/synth_b.jso
 
 The first version of the runner used `MG2Z` as its last-resort fallback code. It looked like a plausible ICD-11 code, but it is not in `mms-2026-01.json`, so every fallback note would have scored as an invalid code. Checking each hard-coded code against the MMS file caught it, and the fix (`CA07.0`, `1A40.Z`, `QA0Z`) is logged as DECISIONS #10. A second catch: the generated diagnosis regex let `A` match the article "a", which turned "…about a week." into a diagnosis. Reading the extracted segments for every dev note exposed it (#4).
 
-## Layout
-
-`src/coder/` is the shipped package (`__main__` runner, `pipeline`, `retrieve`, `lexical`, `dense`, `llm`, `prompts`, `text`, `assets/`). `src/evaluate.py`, `src/build_assets.py` and `src/fetch_who.py` are dev tools. `eval/` holds the synthetic set. `DECISIONS.md` is the decision log. `.claude/skills/icd-coder-eval` is the evaluation and pre-submit checklist used while building.
-
-Hours spent: _fill in_
+Hours spent: _TODO: fill in before sending_
