@@ -1,0 +1,14 @@
+# Runtime dependencies, pinned to the versions the system was evaluated with.
+# torch is installed separately from the CPU-only index in the Dockerfile (no CUDA wheels).
+numpy
+sentence-transformers
+transformers
+tokenizers
+huggingface-hub
+safetensors
+scikit-learn
+scipy
+pillow
+tqdm
+openai
+anthropic
