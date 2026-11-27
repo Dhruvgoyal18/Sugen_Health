@@ -1,0 +1,24 @@
+services:
+  coder:
+    build: .
+    image: icd11-coder:latest
+    # Keys and the egress proxy come from the caller's environment; unset ones are simply empty,
+    # and the coder then runs its no-key retrieval path.
+    environment:
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - GROQ_API_KEY
+      - GROQ_BASE_URL
+      - CODER_GROQ_MODELS
+      - CODER_WORKERS
+      - HTTPS_PROXY
+      - https_proxy
+      - NO_PROXY
+      - no_proxy
+      - CODER_PROVIDER
+      - CODER_BUDGET_USD
+    # Default mounts so `docker compose run coder /in/notes.jsonl /out/predictions.jsonl`
+    # works from a clean clone: put notes in ./in, read predictions from ./out.
+    volumes:
+      - ./in:/in:ro
+      - ./out:/out
